@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bracca — Marcas | Negócios no esporte</title>
   <meta name="description" content="Aproximamos marcas do esporte com estratégia, patrocínio, embaixadores, experiências e desenvolvimento de negócios.">
-  <meta name="robots" content="index, follow">
+  <!-- Cutover: trocar para index, follow. O passo está em CUTOVER.md. -->
+  <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://bracca.com.br/marcas/">
   <meta name="theme-color" content="#F3EFEA">
   <meta property="og:type" content="website">
@@ -24,11 +25,16 @@
   <meta name="twitter:image" content="https://bracca.com.br/assets/brand/og.jpg">
   <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../assets/brand/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="../assets/brand/apple-touch.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch.png" sizes="180x180">
   <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="/assets/fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css">
-  <!-- Google tag GT-TQR2W6WJ: js/analytics.js, carregado só após o aceite de cookies. Remova data-analytics e o arquivo para desligar. -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bracca.com.br/#organization","name":"Bracca","url":"https://bracca.com.br/","logo":"https://bracca.com.br/assets/brand/logo.svg","email":"atendimento@bracca.com.br","telephone":"+55-11-94266-7839","description":"Empresa brasileira de negócios esportivos. Conecta marcas, atletas e propriedades para desenvolver estratégia, parcerias e oportunidades comerciais.","areaServed":"BR","knowsAbout":["negócios esportivos","marketing esportivo","patrocínios","gestão de atletas"]},{"@type":"WebSite","@id":"https://bracca.com.br/#website","url":"https://bracca.com.br/","name":"Bracca","inLanguage":"pt-BR","publisher":{"@id":"https://bracca.com.br/#organization"}},{"@type":"WebPage","@id":"https://bracca.com.br/marcas/#webpage","url":"https://bracca.com.br/marcas/","name":"Bracca — Marcas | Negócios no esporte","description":"Aproximamos marcas do esporte com estratégia, patrocínio, embaixadores, experiências e desenvolvimento de negócios.","inLanguage":"pt-BR","isPartOf":{"@id":"https://bracca.com.br/#website"},"about":{"@id":"https://bracca.com.br/#organization"}}]}</script>
+  <!-- Google tag GT-TQR2W6WJ em js/analytics.js, só após o aceite. Não dispara em *.uqbitz.dev. GTM: CUTOVER.md -->
+  <script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bracca.com.br/#organization","name":"Bracca","url":"https://bracca.com.br/","logo":{"@type":"ImageObject","url":"https://bracca.com.br/assets/brand/logo.png","width":1108,"height":507},"email":"atendimento@bracca.com.br","telephone":"+55-11-94266-7839","description":"Empresa brasileira de negócios esportivos. Conecta marcas, atletas e propriedades para desenvolver estratégia, parcerias e oportunidades comerciais.","areaServed":{"@type":"Country","name":"BR"},"knowsAbout":["negócios esportivos","marketing esportivo","patrocínios","gestão de atletas"],"founder":{"@type":"Person","name":"Marcus Braccaioli"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"atendimento@bracca.com.br","telephone":"+55-11-94266-7839","areaServed":"BR","availableLanguage":"Portuguese"}},{"@type":"WebSite","@id":"https://bracca.com.br/#website","url":"https://bracca.com.br/","name":"Bracca","inLanguage":"pt-BR","publisher":{"@id":"https://bracca.com.br/#organization"}},{"@type":"WebPage","@id":"https://bracca.com.br/marcas/#webpage","url":"https://bracca.com.br/marcas/","name":"Bracca — Marcas | Negócios no esporte","description":"Aproximamos marcas do esporte com estratégia, patrocínio, embaixadores, experiências e desenvolvimento de negócios.","inLanguage":"pt-BR","isPartOf":{"@id":"https://bracca.com.br/#website"},"about":{"@id":"https://bracca.com.br/#organization"},"breadcrumb":{"@id":"https://bracca.com.br/marcas/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://bracca.com.br/marcas/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://bracca.com.br/"},{"@type":"ListItem","position":2,"name":"Marcas","item":"https://bracca.com.br/marcas/"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -66,7 +72,7 @@
       <p class="lede">Se você representa uma marca, é atleta, possui uma propriedade esportiva ou identifica uma oportunidade no esporte, queremos conversar.</p>
       <div class="actions">
         <a class="btn btn-dark" href="../contato/">Fale com a Bracca</a>
-        <a class="btn btn-ghost" href="https://wa.me/5511942667839?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bracca.">WhatsApp</a>
+        <a class="btn btn-ghost" data-track="whatsapp" href="https://wa.me/5511942667839?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bracca.">WhatsApp</a>
       </div>
     </div>
   </section>
@@ -86,8 +92,8 @@
       </nav>
       <div>
         <ul class="footer-nav">
-          <li><a href="mailto:atendimento@bracca.com.br">atendimento@bracca.com.br</a></li>
-          <li><a href="https://wa.me/5511942667839?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bracca.">WhatsApp +55 11 94266-7839</a></li>
+          <li><a data-track="email" href="mailto:atendimento@bracca.com.br">atendimento@bracca.com.br</a></li>
+          <li><a data-track="whatsapp" href="https://wa.me/5511942667839?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bracca.">WhatsApp +55 11 94266-7839</a></li>
           <li><a href="../privacidade/">Política de privacidade</a></li>
         </ul>
       </div>
@@ -98,7 +104,7 @@
       <img class="uqbitz" src="../assets/partners/uqbitz.svg" width="92" height="40" alt="UQBITZ">
     </div>
   </footer>
-  <a class="wa" href="https://wa.me/5511942667839?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bracca." aria-label="Falar no WhatsApp">
+  <a class="wa" data-track="whatsapp" href="https://wa.me/5511942667839?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bracca." aria-label="Falar no WhatsApp">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.27.64-.39.85-.39h.61c.19 0 .45-.07.7.53.26.64.88 2.2.96 2.36.08.16.13.35.03.56-.1.21-.15.34-.3.52-.14.18-.31.4-.44.54-.14.14-.29.3-.12.58.16.27.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.27 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.27.38-.23.64-.14.26.1 1.66.78 1.94.92.29.15.48.21.55.33.07.12.07.69-.17 1.36z"/>
     </svg>

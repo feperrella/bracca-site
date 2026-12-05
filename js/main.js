@@ -54,6 +54,7 @@
     }
     if (cookie) cookie.hidden = true;
     document.body.classList.remove("has-cookie");
+    /* O update granted fica em analytics.js, depois do default e antes do config. */
     if (value === "accepted") loadAnalytics();
   }
 
@@ -76,6 +77,47 @@
     if (accept) accept.addEventListener("click", function () { setConsent("accepted"); });
     if (decline) decline.addEventListener("click", function () { setConsent("declined"); });
   }
+
+  function previewHost() {
+    var host = location.hostname || "";
+    return host === "uqbitz.dev" || host.slice(-10) === ".uqbitz.dev";
+  }
+
+  function canMeasure() {
+    if (previewHost()) return false;
+    var consent = "";
+    try {
+      consent = localStorage.getItem(CONSENT_KEY) || "";
+    } catch (err) {
+      consent = "";
+    }
+    return consent === "accepted";
+  }
+
+  function trackEvent(name, params) {
+    if (!canMeasure()) return false;
+    if (typeof window.braccaTrack === "function") {
+      window.braccaTrack(name, params);
+      return true;
+    }
+    window.__braccaQueue = window.__braccaQueue || [];
+    window.__braccaQueue.push([name, params]);
+    return true;
+  }
+
+  document.addEventListener("click", function (event) {
+    var el = event.target.closest("a[data-track]");
+    if (!el) return;
+    var kind = el.getAttribute("data-track");
+    var name = kind === "whatsapp" ? "contact_whatsapp" : kind === "email" ? "contact_email" : "";
+    if (!name) return;
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    trackEvent(name, {
+      link_url: el.href,
+      link_text: text,
+      page_path: location.pathname
+    });
+  });
 
   var form = document.getElementById("contato-form");
   if (!form) return;
@@ -132,6 +174,32 @@
     if (trap && trap.value) {
       event.preventDefault();
       showSuccess("Mensagem registrada.");
+      return;
     }
+    if (!canMeasure()) return;
+    event.preventDefault();
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      try {
+        sessionStorage.setItem("bracca-lead-sent", "1");
+      } catch (err) {
+        /* sessão indisponível: /obrigado/ pode contar o lead uma vez */
+      }
+      form.submit();
+    }
+    var lead = {
+      form_id: "contato",
+      page_path: location.pathname,
+      transport_type: "beacon",
+      event_callback: finish
+    };
+    if (typeof window.braccaTrack === "function") window.braccaTrack("generate_lead", lead);
+    else {
+      window.__braccaQueue = window.__braccaQueue || [];
+      window.__braccaQueue.push(["generate_lead", lead]);
+    }
+    setTimeout(finish, 800);
   });
 })();
