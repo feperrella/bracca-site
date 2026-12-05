@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /deploy/
+Disallow: /docs/
+
+Sitemap: https://bracca.com.br/sitemap.xml

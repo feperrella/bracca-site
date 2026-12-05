@@ -1,0 +1,7 @@
+# Cloudflare Pages. Equivalentes em deploy/nginx-bracca.conf e .htaccess.
+/hello-world              /          301
+/hello-world/             /          301
+/category/uncategorized   /          301
+/category/uncategorized/  /          301
+/author/braccaco          /bracca/   301
+/author/braccaco/         /bracca/   301
