@@ -2,19 +2,9 @@
 
 A prévia em `https://bracca-2026.uqbitz.dev/` não deve ser indexada. Canônicos, `og:url`, JSON-LD e o sitemap já apontam para `https://bracca.com.br/`. Este arquivo é o único checklist. No ar, troque só o que está abaixo e publique de novo.
 
-## 1. Indexação
+## 1. Indexação — feito em 14/12/2026
 
-Nas páginas com o comentário `Cutover: trocar para index, follow`, substituir:
-
-```html
-<meta name="robots" content="noindex, nofollow">
-```
-
-por:
-
-```html
-<meta name="robots" content="index, follow">
-```
+Nas páginas com o comentário `Cutover: trocar para index, follow`, a meta robots é `index, follow`.
 
 Arquivos: `index.html`, `bracca/`, `marcas/`, `atletas/`, `atletas/rodrigo-koxa/`, `atletas/juliana-frare/`, `atletas/yasmin-neves/`, `negocios/`, `como-trabalhamos/`, `contato/`, `privacidade/`.
 
@@ -32,13 +22,9 @@ Continuam absolutas em `https://bracca.com.br/` (passam a responder depois do cu
 - `https://bracca.com.br/assets/athletes/juliana-frare-og.jpg` — 1200×630
 - `https://bracca.com.br/assets/athletes/yasmin-neves-og.jpg` — 1200×630
 
-## 3. Formulário
+## 3. Formulário — feito em 14/12/2026
 
-Em `contato/index.html`, o campo `_next` está em `https://bracca-2026.uqbitz.dev/obrigado/`. Trocar para:
-
-```
-https://bracca.com.br/obrigado/
-```
+Em `contato/index.html`, o campo `_next` é `https://bracca.com.br/obrigado/`.
 
 ## 4. URLs antigas do WordPress
 
